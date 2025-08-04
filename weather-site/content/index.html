@@ -1,0 +1,1001 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+<!-- 2025-08-04 Mon 12:39 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proyecto ICCD332 Arquitectura de Computadores</title>
+<meta name="author" content="Abigail Rocio Becerra Bolaños" />
+<meta name="generator" content="Org Mode" />
+<style>
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Proyecto ICCD332 Arquitectura de Computadores</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org41b808c">1. City Weather APP</a>
+<ul>
+<li><a href="#orge35d74a">1.1. Estructura del proyecto</a></li>
+<li><a href="#orgf741664">1.2. Formulación del Problema</a></li>
+<li><a href="#org5f00113">1.3. Descripción del código</a></li>
+<li><a href="#orgdaa1c26">1.4. Lectura del API</a></li>
+<li><a href="#orgbef67ed">1.5. Convertir JSON a Diccionario de Python</a></li>
+<li><a href="#orgf65f4f8">1.6. Guardar el archivo CSV</a></li>
+<li><a href="#orgca3592f">1.7. Script ejecutable sh</a></li>
+<li><a href="#org4e0ad15">1.8. Configuración de Crontab</a></li>
+</ul>
+</li>
+<li><a href="#org37074b3">2. Presentación de resultados</a>
+<ul>
+<li><a href="#orgcc56645">2.1. Muestra Aleatoria de datos</a></li>
+<li><a href="#orgcbf561c">2.2. Realice una gráfica de Humedad con respecto al tiempo</a></li>
+</ul>
+</li>
+<li><a href="#org7abcecf">3. Referencias</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org41b808c" class="outline-2">
+<h2 id="org41b808c"><span class="section-number-2">1.</span> City Weather APP</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Este es el proyecto de fin de semestre en donde se pretende demostrar
+las destrezas obtenidas durante el transcurso de la asignatura de
+<b><b>Arquitectura de Computadores</b></b>.
+</p>
+
+<ol class="org-ol">
+<li>Conocimientos de sistema operativo Linux</li>
+<li>Conocimientos de Emacs/Jupyter</li>
+<li>Configuración de Entorno para Data Science con Mamba/Anaconda</li>
+<li>Literate Programming</li>
+</ol>
+</div>
+
+<div id="outline-container-orge35d74a" class="outline-3">
+<h3 id="orge35d74a"><span class="section-number-3">1.1.</span> Estructura del proyecto</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+Se recomienda que el proyecto se cree en el <i>home</i> del sistema
+operativo i.e. <i>home/&lt;user&gt;</i>. Allí se creará la carpeta <i>CityWeather</i>
+CIUDAD: TOKIO
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">mkdir LaPlataWeather
+cd LaPlataWeather
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather       
+touch main.py
+touch get-weather.sh
+touch clima-LaPlata.csv
+ls      
+</pre>
+</div>
+
+<pre class="example">
+clima-LaPlata.csv
+get-weather.sh
+main.py
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather       
+mkdir weather-site
+cd weather-site
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather/weather-site
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather
+cd weather-site
+mkdir content
+cd content
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather/weather-site/content
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather
+cd weather-site
+mkdir public
+cd public
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather/weather-site/public
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather
+cd weather-site
+cd content
+mkdir images
+cd images
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather/weather-site/content/images
+</pre>
+
+
+<div class="org-src-container">
+<pre class="src src-shell">cd LaPlataWeather
+cd weather-site
+cd public
+mkdir images
+cd images
+pwd
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/LaPlataWeather/weather-site/content/LaPlataWeather/weather-site/public/images
+</pre>
+
+
+<p>
+El proyecto ha de tener los siguientes archivos y
+subdirectorios. Adaptar los nombres de los archivos según las ciudades
+específicas del grupo.
+</p>
+
+<pre class="example" id="org4a5e0d1">
+.
+├── #Obt.clima.py#~
+├── #Obt.clima.py#~:Zone.Identifier
+├── LaPlataTemperatureAnalysis.ipynb
+├── LaPlataTemperatureAnalysis.ipynb:Zone.Identifier
+├── clima-LaPlata.csv
+├── clima-LaPlata.csv:Zone.Identifier
+├── get-weather.sh
+├── get-weather.sh:Zone.Identifier
+├── get-weather.sh~
+├── get-weather.sh~:Zone.Identifier
+├── main.py
+├── main.py:Zone.Identifier
+├── main.py~
+├── main.py~:Zone.Identifier
+└── weather-site
+    ├── #.emacs#
+    ├── #.emacs#:Zone.Identifier
+    ├── LaPlataWeather
+    │   ├── clima-LaPlata.csv
+    │   ├── clima-LaPlata.csv:Zone.Identifier
+    │   ├── get-weather.sh
+    │   ├── get-weather.sh:Zone.Identifier
+    │   ├── main.py
+    │   ├── main.py:Zone.Identifier
+    │   └── weather-site
+    │       ├── content
+    │       │   └── images
+    │       └── public
+    │           └── images
+    ├── build-site.el
+    ├── build-site.el:Zone.Identifier
+    ├── build.sh
+    ├── build.sh:Zone.Identifier
+    ├── clima-LaPlata.csv
+    ├── clima-LaPlata.csv:Zone.Identifier
+    ├── content
+    │   ├── LaPlataWeather
+    │   │   ├── clima-LaPlata.csv
+    │   │   ├── get-weather.sh
+    │   │   ├── main.py
+    │   │   └── weather-site
+    │   │       ├── content
+    │   │       │   └── images
+    │   │       └── public
+    │   │           └── images
+    │   ├── images
+    │   │   ├── Humedad vs Tiempo.png
+    │   │   └── Temperatura vs Tiempo.png
+    │   ├── index.org
+    │   └── index.org~
+    ├── cron-weather.log
+    ├── cron-weather.log:Zone.Identifier
+    ├── index.org
+    ├── index.org:Zone.Identifier
+    ├── index.org~
+    ├── index.org~:Zone.Identifier
+    ├── output.log
+    ├── output.log:Zone.Identifier
+    └── public
+        ├── images
+        │   ├── Humedad vs Tiempo.png
+        │   └── Temperatura vs Tiempo.png
+        ├── index.html
+        └── index.html:Zone.Identifier
+
+18 directories, 47 files
+</pre>
+
+<p>
+Puede usar Emacs para la creación de la estructura de su proyecto
+usando comandos desde el bloque de shell. Recuerde ejecutar el bloque
+con <code>C-c C-c</code>. Para insertar un bloque nuevo utilice <code>C-c C-,</code> o <code>M-x
+org-insert-structure-template</code>. Seleccione la opción <i>s</i> para src y
+adapte el bloque según su código tenga un comandos de shell, código de
+Python o de Java. En este documento <code>.org</code> dispone de varios ejemplos
+funcionales para escribir y presentar el código.
+</p>
+</div>
+</div>
+
+
+<div id="outline-container-orgf741664" class="outline-3">
+<h3 id="orgf741664"><span class="section-number-3">1.2.</span> Formulación del Problema</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Se desea realizar un registro climatológico de una ciudad
+\(\mathcal{C}\). Para esto, escriba un script de Python/Java que permita
+obtener datos climatológicos desde el API de <a href="https://openweathermap.org/current#one">openweathermap</a>. El API
+hace uso de los valores de latitud \(x\) y longitud \(y\) de la ciudad
+\(\mathcal{C}\) para devolver los valores actuales a un tiempo \(t\).
+</p>
+
+<p>
+Los resultados obtenidos de la consulta al API se escriben en un
+archivo <i>clima-&lt;ciudad&gt;-hoy.csv</i>. Cada ejecución del script debe
+almacenar nuevos datos en el archivo. Utilice <b>crontab</b> y sus
+conocimientos de Linux y Programación para obtener datos del API de
+<i>openweathermap</i> con una periodicidad de 15 minutos mediante la
+ejecución de un archivo ejecutable denominado
+<i>get-weather.sh</i>. Obtenga al menos 50 datos. Verifique los
+resultados. Todas las operaciones se realizan en Linux o en el
+WSL. Las etapas del problema se subdividen en:
+</p>
+
+<ol class="org-ol">
+<li>Conformar los grupos de 2 estudiantes y definir la ciudad
+objeto de estudio.</li>
+<li>Crear su API gratuito en <a href="https://openweathermap.org/current#one">openweathermap</a></li>
+<li>Escribir un script en Python/Java que realice la consulta al
+API y escriba los resultados en <i>clima-&lt;ciudad&gt;-hoy.csv</i>. El
+archivo ha de contener toda la información que se obtiene del
+API en columnas. Se debe observar que los datos sobre lluvia
+(rain) y nieve (snow) se dan a veces si existe el fenómeno.</li>
+<li>Desarrollar un ejecutable <i>get-weather.sh</i> para ejecutar el
+programa Python/Java.<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></li>
+<li>Configurar Crontab para la adquisición de datos. Escriba el
+comando configurado. Respalde la ejecución de crontab en un
+archivo output.log</li>
+<li><p>
+Realizar la presentación del Trabajo utilizando la generación
+del sitio web por medio de Emacs. Para esto es necesario crear
+la carpeta <b><b>weather-site</b></b> dentro del proyecto. Puede ajustar el
+<i>look and feel</i> según sus preferencias. El servidor a usar es
+el <b><b>simple-httpd</b></b> integrado en Emacs que debe ser instalado:
+</p>
+<ul class="org-ul">
+<li>Usando comandos Emacs: <code>M-x package-install</code> presionamos
+enter (i.e. RET) y escribimos el nombre del paquete:
+simple-httpd</li>
+<li>Configurando el archivo init.el</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-elisp">         (use-package simple-httpd
+            :ensure t)
+</pre>
+</div>
+
+<p>
+Instrucciones de sobre la creación del sitio web se tiene en el
+vídeo de instrucciones y en el archivo <a href="https://github.com/LeninGF/EPN-Lectures/blob/main/iccd332ArqComp-2024-A/Tutoriales/Org-Website/Org-Website.org">Org-Website.org</a> en el
+GitHub del curso
+</p></li>
+
+<li>Su código debe estar respaldado en GitHub/BitBucket, la
+dirección será remitida en la contestación de la tarea</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org5f00113" class="outline-3">
+<h3 id="org5f00113"><span class="section-number-3">1.3.</span> Descripción del código</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+En esta sección se debe detallar segmentos importantes del código
+desarrollado así como la <b><b>estrategia de solución</b></b> adoptada por el
+grupo para resolver el problema. Divida su código en unidades
+funcionales para facilitar su presentación y exposición.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgdaa1c26" class="outline-3">
+<h3 id="orgdaa1c26"><span class="section-number-3">1.4.</span> Lectura del API</h3>
+<div class="outline-text-3" id="text-1-4">
+<div class="org-src-container">
+<pre class="src src-python">import requests
+import csv
+import os
+from datetime import datetime
+
+#Configuración API key y las coordenadas
+API_KEY = '4fc02f53d9c090600d1bd5f28cce8506'
+LAT = -34.9215
+LON = -57.9545
+
+#URL de la API
+URL = f'https://api.openweathermap.org/data/2.5/weather?lat={LAT}&amp;lon={LON}&amp;appid={API_KEY}&amp;units=metric'
+
+response = requests.get(URL)
+data = response.json()
+print(data)
+</pre>
+</div>
+
+<pre class="example">
+{'coord': {'lon': -57.9545, 'lat': -34.9215}, 'weather': [{'id': 800, 'main': 'Clear', 'description': 'clear sky', 'icon': '01d'}], 'base': 'stations', 'main': {'temp': 12.51, 'feels_like': 11.02, 'temp_min': 12.51, 'temp_max': 12.51, 'pressure': 1030, 'humidity': 46, 'sea_level': 1030, 'grnd_level': 1028}, 'visibility': 10000, 'wind': {'speed': 4.03, 'deg': 202, 'gust': 5.25}, 'clouds': {'all': 2}, 'dt': 1754328925, 'sys': {'country': 'AR', 'sunrise': 1754304198, 'sunset': 1754341946}, 'timezone': -10800, 'id': 3432043, 'name': 'La Plata', 'cod': 200}
+</pre>
+</div>
+</div>
+
+<div id="outline-container-orgbef67ed" class="outline-3">
+<h3 id="orgbef67ed"><span class="section-number-3">1.5.</span> Convertir JSON a Diccionario de Python</h3>
+<div class="outline-text-3" id="text-1-5">
+<div class="org-src-container">
+<pre class="src src-python">if response.status_code == 200 and 'main' in data and 'weather' in data:
+    weather_data = {
+        'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'temperature': data['main']['temp'],
+        'humidity': data['main']['humidity'],
+        'weather': data['weather'][0]['description']
+    }
+print(weather_data)
+</pre>
+</div>
+
+<pre class="example">
+{'timestamp': '2025-08-04 12:39:15', 'temperature': 12.51, 'humidity': 46, 'weather': 'clear sky'}
+</pre>
+</div>
+</div>
+
+<div id="outline-container-orgf65f4f8" class="outline-3">
+<h3 id="orgf65f4f8"><span class="section-number-3">1.6.</span> Guardar el archivo CSV</h3>
+<div class="outline-text-3" id="text-1-6">
+<div class="org-src-container">
+<pre class="src src-python">csv_file = "clima-LaPlata.csv"
+
+    filename = 'clima-LaPlata.csv'
+    file_exists = os.path.isfile(filename)
+
+    with open(filename, 'a', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=weather_data.keys())
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(weather_data)
+
+    print("Datos del clima en La Plata guardados correctamente.")
+
+else:
+    print("Error al obtener datos del clima")
+    print("Código:", response.status_code)
+    print("Respuesta:", data)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgca3592f" class="outline-3">
+<h3 id="orgca3592f"><span class="section-number-3">1.7.</span> Script ejecutable sh</h3>
+<div class="outline-text-3" id="text-1-7">
+<p>
+Se coloca el contenido del script ejecutable. Recuerde que se debe
+utilizar el entorno de <b><b>anaconda/mamba</b></b> denominado <b><b>iccd332</b></b> para
+la ejecución de Python; independientemente de que tenga una
+instalación nativa de Python
+</p>
+
+<p>
+En el caso de los shell script se puede usar `which sh` para conocer
+la ubicación del ejecutable
+</p>
+<div class="org-src-container">
+<pre class="src src-shell">#!/bin/bash
+cd ~/LaPlataWeather
+python3 main.py
+</pre>
+</div>
+
+<pre class="example">
+Datos del clima en La Plata guardados correctamente.
+</pre>
+
+
+<p>
+De igual manera se requiere localizar el entorno de mamba <b>iccd332</b>
+que será utilizado
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">which mamba
+</pre>
+</div>
+
+<pre class="example">
+/home/adx09byron/miniforge3/condabin/mamba
+</pre>
+
+
+<p>
+Con esto el archivo ejecutable a de tener (adapte el código según las
+condiciones de su máquina):
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">#!/bin/bash
+python3 /home/adx09byron/LaPlataWeather/main.py
+</pre>
+</div>
+
+<pre class="example">
+Datos del clima en La Plata guardados correctamente.
+</pre>
+
+
+<p>
+Finalmente convierta en ejecutable como se explicó en clases y laboratorio
+</p>
+<div class="org-src-container">
+<pre class="src src-shell">chmod +x get-weather.sh
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org4e0ad15" class="outline-3">
+<h3 id="org4e0ad15"><span class="section-number-3">1.8.</span> Configuración de Crontab</h3>
+<div class="outline-text-3" id="text-1-8">
+<p>
+Se indica la configuración realizada en crontab para la adquisición de datos
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">*/15 * * * * cd /home/adx09byron/LaPlataWeather &amp;&amp; ./get-weather.sh &gt;&gt; output.log 2&gt;&amp;1
+</pre>
+</div>
+
+<ul class="org-ul">
+<li>Recuerde remplazar &lt;City&gt; por el nombre de la ciudad que analice</li>
+<li>Recuerde ajustar el tiempo para potenciar tomar datos nuevos</li>
+<li>Recuerde que <code>2&gt;&amp;1</code> permite guardar en <code>output.log</code> tanto la salida
+del programa como los errores en la ejecución.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org37074b3" class="outline-2">
+<h2 id="org37074b3"><span class="section-number-2">2.</span> Presentación de resultados</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+Para la pressentación de resultados se utilizan las librerías de Python:
+</p>
+<ul class="org-ul">
+<li>matplotlib</li>
+<li>pandas</li>
+</ul>
+
+<p>
+Alternativamente como pudo estudiar en el Jupyter Notebook
+<a href="https://github.com/LeninGF/EPN-Lectures/blob/main/iccd332ArqComp-2024-A/Proyectos/CityWeather/CityTemperatureAnalysis.ipynb">CityTemperatureAnalysis.ipynb</a>, existen librerías alternativas que se
+pueden utilizar para presentar los resultados gráficos. En ambos
+casos, para que funcione los siguientes bloques de código, es
+necesario que realice la instalación de los paquetes usando <code>mamba
+install &lt;nombre-paquete&gt;</code>
+</p>
+</div>
+<div id="outline-container-orgcc56645" class="outline-3">
+<h3 id="orgcc56645"><span class="section-number-3">2.1.</span> Muestra Aleatoria de datos</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+Presentar una muestra de 10 valores aleatorios de los datos obtenidos.
+</p>
+
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 1 </span>Lectura de archivo CSV y tamaño de la matriz</label><pre class="src src-python">import pandas as pd
+
+# Leer el archivo CSV
+df = pd.read_csv('/home/adx09byron/LaPlataWeather/clima-LaPlata.csv')
+
+# Renombrar columnas si es necesario
+df.columns = ["TIMESTAMP", "TEMPERATURE", "HUMIDITY", "WEATHER"]
+
+# Convertir TIMESTAMP a formato datetime
+df["TIMESTAMP"] = pd.to_datetime(df["TIMESTAMP"])
+
+# Mostrar tamaño del DataFrame
+print(f"Tamaño de la matriz de datos: {df.shape}")  # (filas, columnas)
+</pre>
+</div>
+
+<pre class="example">
+Tamaño de la matriz de datos: (26, 4)
+</pre>
+
+
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 2 </span>Muestra aleatoria de 10 datos</label><pre class="src src-python">import pandas as pd
+
+# Seleccionar 10 valores aleatorios del DataFrame
+sample_df = df.sample(10).copy()
+
+# Formatear la columna TIMESTAMP para que se vea correctamente
+sample_df["TIMESTAMP"] = sample_df["TIMESTAMP"].dt.strftime('%Y-%m-%d %H:%M:%S')
+
+# Convertir a lista con encabezados para que Org Mode lo muestre bien
+[["TIMESTAMP", "TEMPERATURE", "HUMIDITY", "WEATHER"]] + sample_df.values.tolist()
+</pre>
+</div>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">TIMESTAMP</td>
+<td class="org-right">TEMPERATURE</td>
+<td class="org-right">HUMIDITY</td>
+<td class="org-left">WEATHER</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-04 12:39:16</td>
+<td class="org-right">12.51</td>
+<td class="org-right">46</td>
+<td class="org-left">clear sky</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 23:00:02</td>
+<td class="org-right">9.78</td>
+<td class="org-right">45</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 20:32:23</td>
+<td class="org-right">10.01</td>
+<td class="org-right">48</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 19:15:02</td>
+<td class="org-right">10.25</td>
+<td class="org-right">50</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 20:45:02</td>
+<td class="org-right">10.21</td>
+<td class="org-right">43</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-03-08 17:15:00</td>
+<td class="org-right">11.96</td>
+<td class="org-right">49</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 19:00:02</td>
+<td class="org-right">10.28</td>
+<td class="org-right">52</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 20:32:06</td>
+<td class="org-right">10.01</td>
+<td class="org-right">48</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 22:30:01</td>
+<td class="org-right">10.08</td>
+<td class="org-right">44</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03 21:30:02</td>
+<td class="org-right">10.21</td>
+<td class="org-right">43</td>
+<td class="org-left">overcast clouds</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="org-src-container">
+<pre class="src src-python">import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import pandas as pd
+
+df = pd.read_csv('/home/adx09byron/LaPlataWeather/clima-LaPlata.csv')
+
+df.columns = ["TIMESTAMP", "TEMPERATURE", "HUMIDITY", "WEATHER"]
+
+df["TIMESTAMP"] = pd.to_datetime(df["TIMESTAMP"])
+
+sample_df = df.sample(10).copy()
+
+sample_df = sample_df.sort_values("TIMESTAMP")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+
+ax.plot(sample_df["TIMESTAMP"], sample_df["TEMPERATURE"], marker="o", linestyle="-", color="b", label="Temperature (°C)")
+
+ax.xaxis.set_major_locator(mdates.AutoDateLocator())  
+ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d %H:%M'))
+plt.xticks(rotation=40)
+
+plt.grid()
+plt.title("Temperatura vs Tiempo")
+plt.xlabel("Tiempo")
+plt.ylabel("Temperatura (°C)")
+plt.legend()
+
+fig.tight_layout()
+fname = './images/Temperatura vs Tiempo.png'
+plt.savefig(fname)
+plt.show() 
+fname
+</pre>
+</div>
+
+
+<div id="org0925294" class="figure">
+<p><img src="./images/Temperatura vs Tiempo.png" alt="Temperatura vs Tiempo.png" />
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgcbf561c" class="outline-3">
+<h3 id="orgcbf561c"><span class="section-number-3">2.2.</span> Realice una gráfica de Humedad con respecto al tiempo</h3>
+<div class="outline-text-3" id="text-2-2">
+<div class="org-src-container">
+<pre class="src src-python">import matplotlib.pyplot as plt
+df = pd.read_csv('/home/adx09byron/LaPlataWeather/clima-LaPlata.csv')
+
+sample_df = df.sample(10).copy()
+
+sample_df = sample_df.sort_values("TIMESTAMP")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+
+ax.plot(sample_df["TIMESTAMP"], sample_df["HUMIDITY"], marker="o", linestyle="-", color="g", label="Humidity (%)")
+ax.xaxis.set_major_locator(mdates.AutoDateLocator())  
+ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d %H:%M'))
+plt.xticks(rotation=40)
+plt.grid()
+plt.title("Humedad vs Tiempo")
+plt.xlabel("Tiempo")
+plt.ylabel("Humedad (%)")
+plt.legend()
+fig.tight_layout()
+fname = './images/Humedad vs Tiempo.png'
+plt.savefig(fname)
+plt.show() 
+fname
+</pre>
+</div>
+
+<p>
+<a href=""></a>
+</p>
+
+
+
+<p>
+Debido a que el archivo index.org se abre dentro de la carpeta
+<i>content</i>, y en cambio el servidor http de emacs se ejecuta desde la
+carpeta <i>public</i> es necesario copiar el archivo a la ubicación
+equivalente en <code>/public/images</code>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">cp -rv ../../weather-site/content/images/* ../../weather-site/public/images/
+</pre>
+</div>
+
+<pre class="example">
+'../../weather-site/content/images/Humedad vs Tiempo.png' -&gt; '../../weather-site/public/images/Humedad vs Tiempo.png'
+'../../weather-site/content/images/Temperatura vs Tiempo.png' -&gt; '../../weather-site/public/images/Temperatura vs Tiempo.png'
+</pre>
+</div>
+</div>
+</div>
+
+
+
+<div id="outline-container-org7abcecf" class="outline-2">
+<h2 id="org7abcecf"><span class="section-number-2">3.</span> Referencias</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Notas al pie de p&aacute;gina: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Recuerde que su máquina ha de disponer de un entorno de
+anaconda/mamba denominado iccd332 en el cual se dispone del interprete
+de Python
+</p></div></div>
+
+
+</div>
+</div></div>
+<div id="postamble" class="status">
+<p class="date">Fecha: 2025-08-04</p>
+<p class="author">Autor: Abigail Rocio Becerra Bolaños</p>
+<p class="date">Created: 2025-08-04 Mon 12:39</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

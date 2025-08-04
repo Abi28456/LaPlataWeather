@@ -1,0 +1,11 @@
+import requests
+import csv
+import os
+from datetime import datetime
+
+API_KEY = d91ac0c7a8f90ce6b923bf6d1f5bf326
+
+LAT = -0.1807
+LON = -78.4678
+
+url = f"https://api.openweathermap.org/data/2.5/weather?lat=
